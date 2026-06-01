@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Trade FX Pro • Compact Layout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="app-container">
+    <!-- Top Bar - Simplified -->
+    <div class="top-bar">
+        <div class="logo">
+            <h1>📊 FAST TRADE FX PRO</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggleBtn">🌓 Theme</button>
+    </div>
+
+    <!-- Trading Page -->
+    <div id="tradingPage" class="page-container active">
+        <div class="game-grid">
+            <div class="chart-arena">
+                <div class="volatility-panel">
+                    <span class="volatility-label">🌊 VOLATILITY</span>
+                    <div class="volatility-buttons">
+                        <button class="vol-btn low" data-vol="low">LOW</button>
+                        <button class="vol-btn medium active" data-vol="medium">MEDIUM</button>
+                        <button class="vol-btn high" data-vol="high">HIGH</button>
+                    </div>
+                    <div class="current-price-compact">
+                        <span class="label">SPOT</span>
+                        <span class="price" id="currentPriceDisplay">0.12870</span>
+                    </div>
+                </div>
+
+                <!-- Number Bubbles moved ABOVE the chart -->
+                <div class="number-bubbles" id="numberBubbles">
+                    <div class="bubble" data-digit="0">0</div>
+                    <div class="bubble" data-digit="1">1</div>
+                    <div class="bubble" data-digit="2">2</div>
+                    <div class="bubble" data-digit="3">3</div>
+                    <div class="bubble" data-digit="4">4</div>
+                    <div class="bubble" data-digit="5">5</div>
+                    <div class="bubble" data-digit="6">6</div>
+                    <div class="bubble" data-digit="7">7</div>
+                    <div class="bubble" data-digit="8">8</div>
+                    <div class="bubble" data-digit="9">9</div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="priceChart" width="800" height="320"></canvas>
+                </div>
+                
+                <!-- Last 10 Rolls moved up -->
+                <div class="last-results">
+                    <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px;">LAST 10 ROLLS</div>
+                    <div class="history-bubbles" id="historyList"></div>
+                </div>
+            </div>
+
+            <div class="trading-panel">
+                <!-- Trading Mode Selector -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="overunder">OVER/UNDER</button>
+                    <button class="mode-btn" data-mode="evenodd">EVEN/ODD</button>
+                    <button class="mode-btn" data-mode="matches">MATCHES/DIFFERS</button>
+                    <button class="mode-btn" data-mode="risefall">RISE/FALL</button>
+                </div>
+
+                <div id="overunderPanel" style="display: block;">
+                    <h3>TARGET NUMBER</h3>
+                    <div class="number-slider" id="targetNumbersContainer"></div>
+                    <div class="direction-container">
+                        <div class="direction-card green-card" id="overCard">
+                            <div class="direction-label">OVER</div>
+                            <div class="direction-desc">≥ Target</div>
+                            <div class="win-probability" id="overProb">--%</div>
+                        </div>
+                        <div class="direction-card red-card" id="underCard">
+                            <div class="direction-label">UNDER</div>
+                            <div class="direction-desc">&lt; Target</div>
+                            <div class="win-probability" id="underProb">--%</div>
+                        </div>
+                    </div>
+                    <h3>TIMEFRAME (TICKS)</h3>
+                    <div class="timeframe-selector">
+                        <label>Ticks:</label>
+                        <input type="number" id="timeframeTicks" min="1" max="10" value="3">
+                        <span>sec/tick</span>
+                    </div>
+                </div>
+
+                <div id="evenoddPanel" style="display: none;">
+                    <h3>PREDICT TYPE</h3>
+                    <div class="direction-container">
+                        <div class="direction-card green-card" id="evenCard">
+                            <div class="direction-label">EVEN</div>
+                            <div class="direction-desc">0,2,4,6,8</div>
+                            <div class="win-probability" id="evenProb">50%</div>
+                        </div>
+                        <div class="direction-card red-card" id="oddCard">
+                            <div class="direction-label">ODD</div>
+                            <div class="direction-desc">1,3,5,7,9</div>
+                            <div class="win-probability" id="oddProb">50%</div>
+                        </div>
+                    </div>
+                    <h3>TIMEFRAME (TICKS)</h3>
+                    <div class="timeframe-selector">
+                        <label>Ticks:</label>
+                        <input type="number" id="timeframeTicksEven" min="1" max="10" value="3">
+                        <span>sec/tick</span>
+                    </div>
+                </div>
+
+                <div id="matchesPanel" style="display: none;">
+                    <h3>SELECT DIGIT</h3>
+                    <div class="number-slider" id="matchDigitContainer"></div>
+                    <div class="direction-container">
+                        <div class="direction-card green-card" id="matchesCard">
+                            <div class="direction-label">MATCHES</div>
+                            <div class="direction-desc">Number = Digit</div>
+                            <div class="win-probability" id="matchesProb">10%</div>
+                        </div>
+                        <div class="direction-card red-card" id="differsCard">
+                            <div class="direction-label">DIFFERS</div>
+                            <div class="direction-desc">Number ≠ Digit</div>
+                            <div class="win-probability" id="differsProb">90%</div>
+                        </div>
+                    </div>
+                    <h3>TIMEFRAME (TICKS)</h3>
+                    <div class="timeframe-selector">
+                        <label>Ticks:</label>
+                        <input type="number" id="timeframeTicksMatch" min="1" max="10" value="3">
+                        <span>sec/tick</span>
+                    </div>
+                </div>
+
+                <div id="risefallPanel" style="display: none;">
+                    <h3>PREDICT DIRECTION</h3>
+                    <div class="direction-container">
+                        <div class="direction-card green-card" id="riseCard">
+                            <div class="direction-label">RISE</div>
+                            <div class="direction-desc">Price goes UP</div>
+                            <div class="win-probability" id="riseProb">≈50%</div>
+                        </div>
+                        <div class="direction-card red-card" id="fallCard">
+                            <div class="direction-label">FALL</div>
+                            <div class="direction-desc">Price goes DOWN</div>
+                            <div class="win-probability" id="fallProb">≈50%</div>
+                        </div>
+                    </div>
+                    <h3>DURATION</h3>
+                    <div class="duration-selector">
+                        <button class="duration-btn" data-duration="tick">TICK</button>
+                        <button class="duration-btn active" data-duration="sec">SEC</button>
+                        <button class="duration-btn" data-duration="min">MIN</button>
+                        <button class="duration-btn" data-duration="hour">HOUR</button>
+                    </div>
+                    <div class="duration-value-selector">
+                        <label>Value:</label>
+                        <input type="number" id="durationValue" min="1" max="55" value="3">
+                        <span id="durationUnitLabel">seconds</span>
+                    </div>
+                </div>
+
+                <div class="multiplier-badge" id="multiplierDisplay">📈 Payout: 1.90x | 50%</div>
+
+                <!-- Compact Balance Display -->
+                <div class="balance-compact">
+                    <div class="balance-item">
+                        <span class="balance-label">BALANCE</span>
+                        <span class="balance-value" id="balanceVal">1000</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-label">P&L</span>
+                        <span class="balance-value" id="pnlVal">+0</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-label">STREAK</span>
+                        <span class="balance-value" id="streakVal">0</span>
+                    </div>
+                </div>
+
+                <h3>STAKE (USD)</h3>
+                <input type="number" id="stakeAmount" class="stake-input" value="10" step="5" min="1">
+
+                <div class="settings-row">
+                    <label>Auto-Roll</label>
+                    <input type="checkbox" id="autoRollToggle" checked>
+                    <label>Sound</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+
+                <div class="countdown-display" id="countdownDisplay">Ready</div>
+
+                <button class="buy-button green-mode" id="buyButton">BUY</button>
+                <div class="trade-status" id="tradeStatus"></div>
+
+                <div class="leaderboard">
+                    <div id="leaderboardList"></div>
+                </div>
+                <div id="feedbackMsg">🟢 Cursor only during trade | 🟡 Target digit highlighted</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
